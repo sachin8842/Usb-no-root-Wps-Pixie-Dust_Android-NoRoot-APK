@@ -1,0 +1,23 @@
+name: Mirror Release
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "Direct APK URL"
+        required: true
+        default: "https://github.com/rgomez31UAQ/Wps-Pixie-Dust_Android-NoRoot-APK/releases/download/v1.0.10/PixieDust-release.apk"
+      tag:
+        description: "New release tag"
+        required: true
+        default: "v1.0.10"
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: curl -L -o release.apk "${{ github.event.inputs.source_url }}"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag }}
+          files: release.apk
